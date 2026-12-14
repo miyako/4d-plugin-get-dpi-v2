@@ -437,7 +437,7 @@ class LiveContractTests(unittest.TestCase):
         self.assertEqual(workflow.count("ref: ${{ github.sha }}"), 3)
         self.assertIn("group: release-publication\n", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
-        self.assertIn("needs: [version, build-windows]", workflow)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", workflow)
         self.assertIn("needs: version", workflow)
         gates = ["preflight --sha", "build x64", "build macOS plugin (universal)",
                  "verify universal binary", "merge Windows binaries", "name: codesign",
